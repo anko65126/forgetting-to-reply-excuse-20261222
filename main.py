@@ -1,17 +1,18 @@
-"""Excuse for the forgotten reply: one line into /output/entry.txt."""
+"""One line, six hours late."""
 
 from pathlib import Path
 
-DRAFTED_AT = "9:14"
-CHARACTERS = 212
-
-line = (
-    f"I composed all {CHARACTERS} characters of the reply in my head at "
-    f"{DRAFTED_AT}, felt the full relief of having sent it, and by Thursday "
-    "the read receipt had seniority, a parking spot, and opinions."
+LINE = (
+    "I read your message at 9:04, drafted 'on it' in my head, and filed it "
+    "under done; your reply has been finished for six hours, it just never left my head."
 )
 
-if __name__ == "__main__":
+
+def main():
     target = Path("/output/entry.txt")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(line + "\n", encoding="utf-8")
+    target.write_text(LINE, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
