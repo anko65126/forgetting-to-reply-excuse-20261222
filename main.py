@@ -1,18 +1,19 @@
-"""One line, six hours late."""
+"""Write the late-reply excuse entry to /output/entry.txt."""
 
-from pathlib import Path
+import os
 
-LINE = (
-    "I read your message at 9:04, drafted 'on it' in my head, and filed it "
-    "under done; your reply has been finished for six hours, it just never left my head."
+EXCUSE = (
+    "I drafted 14 replies to your message over 6 days, each warmer than "
+    "the last, then archived the thread by accident and promoted the "
+    "drafts to a private memorial. This is reply 15, the cold one."
 )
 
 
-def main():
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(LINE, encoding="utf-8")
+def emit() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as stream:
+        stream.write(EXCUSE)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
